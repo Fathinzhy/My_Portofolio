@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #0b0510;
+  --bg-surface: #140a1e;
+  --bg-elevated: #1d0f2b;
+  --brand: #8e1ea2;
+  --brand-bright: #ce4be8;
+  --brand-glow: #ea7eff;
+  --brand-deep: #41094c;
+  --brand-darkest: #220428;
+  --mint: #2ee59d;
+  --amber: #ffb84d;
+  --text-main: #faf5ff;
+  --text-muted: #c2add4;
+  --text-dim: #8b72a1;
+  --border-subtle: #471452;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-brand: var(--brand);
+  --color-brand-bright: var(--brand-bright);
+  --color-brand-glow: var(--brand-glow);
+  --color-brand-deep: var(--brand-deep);
+  --color-mint: var(--mint);
+  --color-amber: var(--amber);
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-text-dim: var(--text-dim);
+  --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), monospace;
+  --font-pixel: var(--font-pixelify-sans), monospace;
+  --font-hud: var(--font-silkscreen), monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #8e1ea2;
+  color: #ffffff;
+}
+
+/* Crisp pixel grid canvas texture */
+.pixel-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(142, 30, 162, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(142, 30, 162, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle CRT / HUD scanlines for portrait & terminal consoles */
+.pixel-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 3px,
+    rgba(142, 30, 162, 0.1) 3px,
+    rgba(142, 30, 162, 0.1) 4px
+  );
+}
+
+/* Stepped hard-edge pixel panel */
+.pixel-panel {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-subtle);
+  box-shadow: 6px 6px 0px var(--brand-darkest);
+  position: relative;
+}
+
+.pixel-panel-accent {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--brand);
+  box-shadow: 6px 6px 0px var(--brand-deep);
+  position: relative;
+}
+
+/* Tactile arcade pixel buttons */
+.pixel-btn-primary {
+  background-color: var(--brand);
+  color: #ffffff;
+  border: 2px solid var(--brand-glow);
+  box-shadow: 4px 4px 0px var(--brand-deep);
+  transition: transform 120ms steps(2), box-shadow 120ms steps(2), background-color 120ms ease;
+}
+
+.pixel-btn-primary:hover {
+  background-color: #a625bd;
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--brand-deep);
+}
+
+.pixel-btn-primary:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px var(--brand-deep);
+}
+
+.pixel-btn-secondary {
+  background-color: var(--bg-elevated);
+  color: var(--text-main);
+  border: 2px solid var(--brand);
+  box-shadow: 4px 4px 0px var(--brand-darkest);
+  transition: transform 120ms steps(2), box-shadow 120ms steps(2), border-color 120ms ease, background-color 120ms ease;
+}
+
+.pixel-btn-secondary:hover {
+  border-color: var(--brand-glow);
+  background-color: #27153a;
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--brand-darkest);
+}
+
+.pixel-btn-secondary:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px var(--brand-darkest);
+}
+
+/* Pixel-stepped custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0510;
+  border-left: 1px solid #2d0b36;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8e1ea2;
+  border: 2px solid #0b0510;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ce4be8;
+}
+
+/* Animations */
+@keyframes pixel-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(400%);
+  }
+}
+
+@keyframes car-cruise {
+  0% {
+    transform: translateX(-12%);
+  }
+  100% {
+    transform: translateX(112%);
+  }
+}
+
+.animate-pixel-blink {
+  animation: pixel-blink 1.05s steps(1) infinite;
+}
+
+.animate-scan-sweep {
+  animation: scan-sweep 5s linear infinite;
+}
+
+.animate-car-cruise {
+  animation: car-cruise 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-pixel-blink,
+  .animate-scan-sweep,
+  .animate-car-cruise {
+    animation: none;
+  }
+}
+
+/* Clean CV printing when CV sheet modal is open */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-cv,
+  #printable-cv * {
+    visibility: visible;
+  }
+  #printable-cv {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 24px !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
