@@ -60,34 +60,26 @@ export interface RoadmapQuest {
 
 export const PORTFOLIO_DATA = {
   profile: {
-    name: "Ghazy Fathin",
+    name: "Ghazy Fathin Febozsa",
     shortBrand: "GHAZY.DATA",
     role: "Data Analyst",
     specialization: "Data Analytics & Business Intelligence",
     tagline:
       "Turning complex, raw datasets into clean, meaningful insights that power smart business decisions.",
     heroLead:
-      "Information Technology graduate from Telkom University (2026) focused on data cleaning, exploratory analysis, SQL querying, and interactive BI dashboards.",
+      "Information Technology graduate from Telkom University (2025) focused on data cleaning, exploratory analysis, SQL querying, and interactive BI dashboards.",
     university: "Telkom University",
     degree: "S1 Information Technology",
-    graduationYear: "2026",
+    graduationYear: "2025",
     availability: "OPEN FOR DATA ANALYST & BI ROLES",
-    /**
-     * To add your own picture permanently:
-     * 1. Place your photo at `public/images/profile.jpg` (or .png / .webp)
-     * 2. It will automatically replace the pixel avatar placeholder!
-     * You can also test any photo live in the browser using the "Preview Photo" button on the portrait card.
-     */
+   
     defaultPhotoPath: "/images/profile.jpg",
-    /**
-     * Update these links with your actual profiles & CV PDF path (e.g. "/Ghazy-Fathin-CV.pdf").
-     * When `cvPdfPath` is null, clicking "Download CV" opens a printable Pixel CV Sheet you can export as PDF.
-     */
+   
     cvPdfPath: null as string | null,
     contact: {
-      email: "ghazy.fathin@example.com",
-      linkedin: "https://www.linkedin.com/",
-      github: "https://github.com/",
+      email: "ghazyfathin21@gmail.com",
+      linkedin: "https://www.linkedin.com/in/ghazyfathinfebozsa/",
+      github: "https://github.com/Fathinzhy",
       location: "Indonesia · Open to Remote / Hybrid",
     },
   },
