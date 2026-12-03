@@ -112,7 +112,7 @@ export const PORTFOLIO_DATA = {
 
   heroTelemetry: [
     { label: "PRIMARY FOCUS", value: "DATA & BI", accent: "primary" as const },
-    { label: "EDUCATION", value: "TELKOM UNIV '26", accent: "mint" as const },
+    { label: "EDUCATION", value: "TELKOM UNIV '25", accent: "mint" as const },
     { label: "CORE STACK", value: "PY · SQL · BI", accent: "amber" as const },
   ],
 
