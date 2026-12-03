@@ -38,7 +38,8 @@ export function HeroSection() {
           </p>
           <h1 className="mt-1 font-pixel text-5xl leading-[0.95] font-bold tracking-tight text-text-main sm:text-6xl lg:text-7xl">
             <span className="text-white">Ghazy </span>
-            <span className="text-brand-glow">Fathin</span>
+            <span className="text-brand-glow">Fathin </span>
+            <span className="text-white">Febozsa</span>
             <span
               aria-hidden="true"
               className="ml-2 inline-block h-10 w-3 bg-brand-bright align-middle animate-pixel-blink sm:h-12 sm:w-4"
